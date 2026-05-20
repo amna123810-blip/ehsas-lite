@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Ehsas Lite | Government of Punjab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'oklch(0.45 0.13 150)',
+                        'primary-dark': 'oklch(0.32 0.11 150)',
+                        'primary-foreground': 'oklch(0.99 0 0)',
+                        secondary: 'oklch(0.96 0.02 140)',
+                        background: 'oklch(0.99 0.005 140)',
+                        border: 'oklch(0.9 0.02 145)',
+                        muted: 'oklch(0.96 0.01 140)',
+                        'muted-foreground': 'oklch(0.5 0.02 150)',
+                        accent: 'oklch(0.94 0.04 145)',
+                        card: 'oklch(1 0 0)',
+                        input: 'oklch(0.92 0.015 145)',
+                        ring: 'oklch(0.45 0.13 150)',
+                        success: 'oklch(0.55 0.15 150)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="min-h-screen flex flex-col" id="body-tag">
+    <div class="bg-primary-dark text-primary-foreground text-center text-sm py-1.5">
+        <span data-en="✨ Ease at Your Doorstep" data-ur="✨ آپ کی دہلیز پر آسانی">✨ Ease at Your Doorstep</span> — <span class="font-bold">حکومت پنجاب</span>
+    </div>
+    <div class="bg-primary text-primary-foreground py-3 shadow">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center font-bold overflow-hidden">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Ehsas Lite Logo" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <div class="font-bold text-lg">Ehsas Lite</div>
+                    <div class="text-xs opacity-90" data-en="Government of the Punjab" data-ur="حکومت پنجاب">Government of the Punjab</div>
+                </div>
+            </div>
+            <!-- Language Toggle -->
+            <button onclick="toggleLanguage()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition border border-white/20">
+                <i data-lucide="languages" size="16"></i>
+                <span id="lang-text" class="font-medium text-xs">اردو</span>
+            </button>
+        </div>
+    </div>
+    <div class="gov-stripe"></div>
+
+    <div class="flex-1 flex items-center justify-center p-6 bg-secondary/40">
+        <form action="{{ url_for('signup') }}" method="POST" class="w-full max-w-md bg-card border border-border rounded-xl p-8 shadow-lg">
+            <h1 class="text-2xl font-bold text-primary-dark" data-en="Citizen Registration" data-ur="شہری رجسٹریشن">Citizen Registration</h1>
+            <p class="text-sm text-muted-foreground mt-1" data-en="Create your account to access Punjab government schemes." data-ur="پنجاب حکومت کی اسکیموں تک رسائی کے لیے اپنا اکاؤنٹ بنائیں۔">Create your account to access Punjab government schemes.</p>
+
+            <div class="mt-4">
+                <label class="block text-sm font-medium" data-en="Full Name" data-ur="پورا نام">Full Name</label>
+                <input name="name" required placeholder="As per CNIC" class="mt-1 w-full px-3 py-2.5 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring">
+            </div>
+
+            <div class="mt-4">
+                <label class="block text-sm font-medium" data-en="CNIC" data-ur="شناختی کارڈ نمبر">CNIC</label>
+                <input name="cnic" required placeholder="35202-1234567-1" class="mt-1 w-full px-3 py-2.5 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring">
+            </div>
+
+            <div class="mt-4">
+                <label class="block text-sm font-medium" data-en="Father's Name" data-ur="والد کا نام">Father's Name</label>
+                <input name="fatherName" required class="mt-1 w-full px-3 py-2.5 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring">
+            </div>
+
+            <div class="mt-4">
+                <label class="block text-sm font-medium" data-en="Password (numbers only)" data-ur="پاس ورڈ (صرف نمبر)">Password (numbers only)</label>
+                <input name="password" type="password" required class="mt-1 w-full px-3 py-2.5 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring">
+            </div>
+
+            {% if error %}
+            <div class="mt-4 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">{{ error }}</div>
+            {% endif %}
+            
+            {% if success %}
+            <div class="mt-4 text-sm text-green-600 bg-green-50 border border-green-200 rounded-md px-3 py-2">{{ success }}</div>
+            <script>
+                setTimeout(function() { window.location.href = "{{ url_for('login') }}"; }, 1500);
+            </script>
+            {% endif %}
+
+            <button type="submit" class="mt-6 w-full bg-primary text-primary-foreground font-medium py-2.5 rounded-md hover:bg-primary-dark transition shadow" data-en="Register" data-ur="رجسٹر کریں">
+                Register
+            </button>
+
+            <p class="mt-4 text-sm text-center text-muted-foreground">
+                <span data-en="Already registered?" data-ur="پہلے سے رجسٹرڈ ہیں؟">Already registered?</span> 
+                <a href="{{ url_for('login') }}" class="text-primary font-medium hover:underline" data-en="Sign in" data-ur="سائن ان">Sign in</a>
+            </p>
+        </form>
+    </div>
+
+    <!-- Translation Script -->
+    <script>
+        lucide.createIcons();
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'ur,en',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        function toggleLanguage() {
+            const body = document.getElementById('body-tag');
+            const currentLang = body.getAttribute('lang') || 'en';
+            const newLang = currentLang === 'en' ? 'ur' : 'en';
+            
+            body.setAttribute('lang', newLang);
+            body.setAttribute('dir', newLang === 'ur' ? 'rtl' : 'ltr');
+            
+            document.getElementById('lang-text').innerText = newLang === 'en' ? 'اردو' : 'English';
+            
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = el.getAttribute('data-' + newLang);
+            });
+
+            const select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = newLang;
+                select.dispatchEvent(new Event('change'));
+            }
+
+            localStorage.setItem('preferred-lang', newLang);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferred-lang');
+            if (savedLang === 'ur') {
+                setTimeout(toggleLanguage, 500);
+            }
+        });
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <div id="google_translate_element" style="display:none"></div>
+</body>
+</html>
